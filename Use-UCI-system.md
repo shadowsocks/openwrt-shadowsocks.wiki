@@ -1,50 +1,47 @@
-项目从 [709f931][0] 开始改为使用 UCI 配置各项功能，下面介绍一下 UCI 选项以及命令行下的设置方法。
+项目从 [709f931][0] 开始改为使用 UCI 配置各项功能  
+项目在 [2c8d01a][1] 时修改了 UCI 配置文件的结构  
 
-**以下为常用的命令选项, 完整的选项可以参考 [官方Wiki][1]**  
- - 使用 `uci export shadowsocks` 查看当前的 UCI 配置文件  
- - 使用 `uci set shadowsocks.@shadowsocks[-1].option='value'` 修改/增加 `option`  
- - 使用 `uci delete shadowsocks.@shadowsocks[-1].option` 删除 `option`  
- - 使用 `uci commit shadowsocks` 提交对 UCI 配置文件的修改, 这样 UCI 配置才能生效  
+当前的UCI配置文件根据类型分为四节
 
-**以下为有效的 option (可以使用 set 或者 delete 增删改)**  
+####global 全局设置
 
  Option           | Description
  -----------------|-----------------------------------
- enable           | 总开关 `[0.关闭 1.开启]`
- use_conf_file    | 是否使用配置文件 `[0.不使用 1.使用]`
- config_file      | 配置文件路径, `use_conf_file` 值为 `1` 时有效
- server           | 服务器地址, `use_conf_file` 值为 `0` 时有效
- server_port      | 服务器端口, `use_conf_file` 值为 `0` 时有效
- local            | 本地IP地址 默认值为 `0.0.0.0`
- local_port       | 本地端口, `use_conf_file` 值为 `0` 时有效
- password         | 密码, `use_conf_file` 值为 `0` 时有效
- timeout          | 连接超时, `use_conf_file` 值为 `0` 时有效
- encrypt_method   | 加密方式, `use_conf_file` 值为 `0` 时有效
- ignore_list      | 忽略IP列表文件路径, 留空或者设置为 `/dev/null` 则全局代理
- udp_relay        | 是否打开 UDP 支持 `[0.关闭 1.开启]`
- tunnel_enable    | 是否启用UDP转发 `[0.关闭 1.开启]`
- tunnel_port      | 本地UDP端口, `tunnel_enable` 值为 `1` 时有效
- tunnel_forward   | UDP转发地址, `tunnel_enable` 值为 `1` 时有效
- lan_ac_mode      | 内网访问控制模式 `[0.已禁用 1.仅允许列表内 2.仅允许列表外]`
- lan_ac_ip        | 内网访问控制IP, 设置多个时使用 `add_list` 选项而不是 `set`
- wan_bp_ip        | 外网被忽略的IP, 设置多个时使用 `add_list` 选项而不是 `set`
- wan_fw_ip        | 外网走代理的IP, 设置多个时使用 `add_list` 选项而不是 `set`
+ global_server    | 全局服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用SS
+ udp_relay_server | 可选, 值为具体的servers节的名称, `same` 表示使用`global_server`
+
+####servers 服务器配置(可以有多个)
+
+ Option           | Description
+ -----------------|-----------------------------------
+ alias            | 可选, 服务器别名, 用于在服务器选择列表中显示
+ auth_enable      | OTA开关 `[0.关闭 1.开启]`, 需要服务端同时支持此功能
+ server           | 服务器IP地址
+ server_port      | 服务器端口
+ local_port       | 本地端口
+ timeout          | 连接超时
+ password         | 密码
+ encrypt_method   | 加密方式, 当使用 `polarssl` 加密库时有部分加密方式不支持
+
+####udp_forward UDP转发
+
+ Option           | Description
+ -----------------|-----------------------------------
+ tunnel_enable    | UDP转发开关 `[0.关闭 1.开启]`
+ tunnel_port      | UDP本地端口
+ tunnel_forward   | UDP转发地址, 注意是 `IP:PORT` 的格式
+
+####access_control 访问控制
+
+ Option           | Description
+ -----------------|-----------------------------------
+ wan_bp_list      | 被忽略IP列表, 可使用CHNRoute格式的文件或者`/dev/null`
+ wan_bp_ips       | 额外被忽略的WAN IP, 设置多个时使用 `add_list` 选项
+ wan_fw_ips       | 强制走代理的WAN IP, 设置多个时使用 `add_list` 选项
+ lan_ac_mode      | 内网访问控制模式 `[0.已禁用 w.仅允许列表内 b.仅允许列表外]`
+ lan_ac_ips       | 内网访问控制IP, 设置多个时使用 `add_list` 选项
  ipt_ext          | iptables 的附加参数, 请小心设置
 
-**命令示例**
-
- - 修改内网访问控制模式  
-  >`uci set shadowsocks.@shadowsocks[-1].ac_mode='1'`  
-
- - 设置内网访问控制IP  
-  >```
-  uci add_list shadowsocks.@shadowsocks[-1].lan_ac_ip='192.168.1.32'
-  uci add_list shadowsocks.@shadowsocks[-1].lan_ac_ip='192.168.1.36'
-  >```
-
- - 提交修改  
-  >`uci commit shadowsocks`  
-
-
-  [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931d9cd69605e176d7dafe8ab1e87e5b07e3
-  [1]: http://wiki.openwrt.org/doc/uci
+  [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
+  [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/2c8d01a
+  [2]: http://wiki.openwrt.org/doc/uci
