@@ -1,59 +1,55 @@
 简介
 ---
 
-`ss-rules` 被用于为 `ss-redir` 生成代理规则，
-它是高效且方便的, 而且适用于其他 Linux 系统。
+`ss-rules` 被用于为 `ss-redir` 生成代理规则，它是高效且方便的。
 
 参数
 ---
 
 ```
 -s
-    SS 服务端的 IP地址或者域名, 不建议使用域名, 因为需要提前解析
+    SS 服务端的IP地址, 不支持域名
 
 -l
     本地端口号, 即 ss-redir 的端口, 流量将被重定向到这个端口
 
--c
-    默认是 SS 的配置文件, 优先级低于命令行参数
+-S
+    用于UDP中继的 SS 服务端的IP地址, 不支持域名, 此选项需要同时使用 -U 参数
+
+-L
+    本地端口号, 即用于UDP中继的 ss-redir 的端口, UDP流量将被重定向到这个端口
+    此选项需要同时使用 -U 参数
 
 -i
-    不被 ss-redir 代理的 IP列表文件, 默认是 CHNRoute
+    不会被 ss-redir 代理的IP/CIDR列表文件, 默认是为空(即/dev/null)
+    文件内容可以是单个IP或者以CIDR形式表示的IP范围
 
 -a
-    内网访问控制IP, 使用空格隔开, 使用(w/b)作为前缀定义访问控制模式
-    w: 仅允许列表内, b: 仅允许列表外
+    内网访问控制IP, 每个IP使用空格隔开, 使用(w/W|b/B)作为前缀定义访问控制模式
+    w/W: 仅允许列表内, b/B: 仅允许列表外, 前缀与第一个IP不需要有空格隔开
 
 -b
-    不被 ss-redir 代理的 IP, 多个 IP 使用空格隔开
+    不会被 ss-redir 代理的 IP/CIDR, 多个 IP/CIDR 使用空格隔开
+    格式和 -i 参数指定的文件内容相同
 
 -w
-    被 ss-redir 代理的 IP, 多个 IP 使用空格隔开, 优先级高于 -b 参数
+    被 ss-redir 代理的 IP/CIDR, 多个 IP/CIDR 使用空格隔开, 优先级高于 -b 参数
 
 -e
-    为 iptables 添加额外的选项和参数
+    为 iptables 添加额外的选项和参数, 请小心使用
 
 -o
     同时将代理规则应用到 OUTPUT 链, 让路由自身流量也被代理
 
+-u
+    开启UDP中继功能, 指定此参数后 -S 和 -L 无效
+
+-U
+    开启UDP中继功能, 需要使用 -S 和 -L 分别指定UDP中继服务端的 IP 和 端口
+
 -f
     清空代理规则并退出, 指定此参数后, 其他参数皆无效
+
+-h
+    打印帮助信息并退出
 ```
-
-示例
----
-
- 1. 使用 SS 的配置文件启动  
-    `ss-rules -c /etc/shadowsocks/config.json`
-
- 2. 使用命令行参数覆盖配置文件中的值  
-    `ss-rules -c /etc/shadowsocks/config.json -l 1081`
-
- 3. 使用 `-i` 参数设置不被代理的 IP  
-    `ss-rules -c /etc/shadowsocks/config.json -i /etc/shadowsocks/ignore.list`
-
- 4. 使用内网访问控制仅允许指定的 IP 可以使用 SS  
-    `ss-rules -c /etc/shadowsocks/config.json -i /etc/shadowsocks/ignore.list -a "w192.168.1.32 192.168.1.36"`
-
- 5. 使指定的 IP 不被 SS 代理  
-    `ss-rules -c /etc/shadowsocks/config.json -i /etc/shadowsocks/ignore.list -b "208.67.220.220 208.67.222.222"`
