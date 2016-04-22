@@ -29,4 +29,3 @@
  - table
  - rc4
  - des-cfb
- - salsa20-ctr
