@@ -21,7 +21,7 @@
  local_port       | 本地端口
  timeout          | 连接超时
  password         | 密码
- encrypt_method   | 加密方式, 当使用 `polarssl` 加密库时有部分加密方式不支持
+ encrypt_method   | [加密方式][3], 当使用 `polarssl` 加密库时有部分加密方式不支持
 
 ####udp_forward UDP转发
 
@@ -45,3 +45,5 @@
   [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
   [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/2c8d01a
   [2]: http://wiki.openwrt.org/doc/uci
+  [3]: https://github.com/shadowsocks/openwrt-shadowsocks/wiki/Encrypt-method
+
