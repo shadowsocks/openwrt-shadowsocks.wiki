@@ -31,19 +31,21 @@
  tunnel_port      | UDP本地端口
  tunnel_forward   | UDP转发地址, 注意是 `IP:PORT` 的格式
 
-####access_control 访问控制
+####access_control 访问控制 ([参考链接][4])
 
  Option           | Description
  -----------------|-----------------------------------
  wan_bp_list      | 被忽略IP列表, 可使用CHNRoute格式的文件或者`/dev/null`
  wan_bp_ips       | 额外被忽略的WAN IP, 设置多个时使用 `add_list` 选项
  wan_fw_ips       | 强制走代理的WAN IP, 设置多个时使用 `add_list` 选项
- lan_ac_mode      | 内网访问控制模式 `[0.已禁用 w.仅允许列表内 b.仅允许列表外]`
- lan_ac_ips       | 内网访问控制IP, 设置多个时使用 `add_list` 选项
+ interface        | 内网访问控制接口名称, 设置多个时使用 `add_list` 选项
+ lan_default_target| 内网访问控制默认行为, [SS_SPEC_WAN_AC.常规 RETURN.绕过 SS_SPEC_WAN_FW.全局]
+ lan_hosts_action | 内网访问控制主机行为, 格式为[b/g/n,ip/cidr], b.绕过 g.全局 n.常规,   如 b,192.168.1.23 就是设置 IP 为 192.168.1.23 的主机不使用 SS, 设置多个时使用 `add_list` 选项
  ipt_ext          | iptables 的附加参数, 请小心设置
 
   [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
   [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/2c8d01a
   [2]: http://wiki.openwrt.org/doc/uci
   [3]: https://github.com/shadowsocks/openwrt-shadowsocks/wiki/Encrypt-method
+  [4]: https://github.com/shadowsocks/openwrt-shadowsocks/wiki/LuCI-Access-Control
 
