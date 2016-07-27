@@ -29,6 +29,8 @@
       绕过(Bypassed): 忽略 WAN 部分的访问控制设置, 所有请求都不走 SS  
       全局(Global): 忽略 WAN 部分的访问控制设置, 所有请求都走 SS  
 
+    访问控制优先级: 绕过(Bypassed) > 全局(Global) > 常规(Normal)  
+
 
  [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
  [2]: https://github.com/aa65535/openwrt-dist-luci
