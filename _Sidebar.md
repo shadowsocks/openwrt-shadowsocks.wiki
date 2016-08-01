@@ -2,4 +2,5 @@
  - [UCI 设置介绍](https://github.com/shadowsocks/openwrt-shadowsocks/wiki/Use-UCI-system)
  - [LuCI 的访问控制设置](https://github.com/shadowsocks/openwrt-shadowsocks/wiki/LuCI-Access-Control)
  - [ss-rules 简介](https://github.com/shadowsocks/openwrt-shadowsocks/wiki/Instruction-of-ss-rules)
- - [使用 crontab 自动更新Chnroute](https://github.com/shadowsocks/openwrt-shadowsocks/wiki/use-crontab-to-update-the-ignore.list)
+ - 其他使用技巧
+   - [使用 crontab 自动更新Chnroute](https://github.com/shadowsocks/openwrt-shadowsocks/wiki/use-crontab-to-update-the-ignore.list)
