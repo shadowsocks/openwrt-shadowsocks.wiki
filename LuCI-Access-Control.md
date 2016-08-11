@@ -37,7 +37,7 @@
     访问控制优先级: 绕过(Bypassed) > 全局(Global) > 常规(Normal)  
 
   - 启用  
-    >设置启用此条主机行为规则  
+    >设置是否启用此条主机行为规则  
 
 
  [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
