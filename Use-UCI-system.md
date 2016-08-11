@@ -15,7 +15,7 @@
  Option           | Description
  -----------------|-----------------------------------
  alias            | 可选, 服务器别名, 用于在服务器选择列表中显示
- auth_enable      | OTA开关 `[0.关闭 1.开启]`, 需要服务端同时支持此功能
+ auth             | 一次验证开关 `[0.关闭 1.开启]`, 需要服务端同时支持此功能
  server           | 服务器IP地址
  server_port      | 服务器端口
  local_port       | 本地端口
@@ -23,13 +23,13 @@
  password         | 密码
  encrypt_method   | [加密方式][3], 当使用 `polarssl` 加密库时有部分加密方式不支持
 
-####udp_forward UDP转发
+####port_forward 端口转发
 
  Option           | Description
  -----------------|-----------------------------------
- tunnel_enable    | UDP转发开关 `[0.关闭 1.开启]`
- tunnel_port      | UDP本地端口
- tunnel_forward   | UDP转发地址, 注意是 `IP:PORT` 的格式
+ enable           | 开关 `[0.关闭 1.开启]`
+ local_port       | 本地端口
+ destination      | 目标地址, 注意是 `addr:port` 的格式
 
 ####access_control 访问控制 ([参考链接][4])
 
@@ -42,7 +42,7 @@
  lan_default_target| 内网访问控制默认行为, [SS_SPEC_WAN_AC.常规 RETURN.绕过 SS_SPEC_WAN_FW.全局]
  ipt_ext          | iptables 的附加参数, 请小心设置
 
-####lan_hosts_action 主机行为 ([参考链接][4])
+####lan_hosts_action 内网主机行为 ([参考链接][4])
 
  Option           | Description
  -----------------|-----------------------------------
