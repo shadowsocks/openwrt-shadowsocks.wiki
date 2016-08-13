@@ -1,14 +1,17 @@
 加密方式的支持情况
 ---
 
-                   | OpenSSL  | PolarSSL
- ------------------|----------|-----------
+                   | OpenSSL  | PolarSSL/mbedTLS
+ ------------------|----------|------------------
  table             | Y        | Y
  rc4               | Y        | Y
  rc4-md5           | Y        | Y
  aes-128-cfb       | Y        | Y
  aes-192-cfb       | Y        | Y
  aes-256-cfb       | Y        | Y
+ aes-128-ctr       | Y        | Y
+ aes-192-ctr       | Y        | Y
+ aes-256-ctr       | Y        | Y
  bf-cfb            | Y        | Y
  camellia-128-cfb  | Y        | Y
  camellia-192-cfb  | Y        | Y
