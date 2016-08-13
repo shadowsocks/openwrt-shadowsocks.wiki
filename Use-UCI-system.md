@@ -48,7 +48,7 @@
  -----------------|-----------------------------------
  enable           | 是否启用此条规则 `[0.关闭 1.开启]`
  host             | 主机 IP
- type             | 主机行为, `[b.直接连接 g.全局代理 n.正常代理]`
+ type             | 代理类型, `[b.直接连接 g.全局代理 n.正常代理]`
 
   [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
   [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/2c8d01a
