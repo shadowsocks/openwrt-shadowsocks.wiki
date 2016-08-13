@@ -38,17 +38,17 @@
  wan_bp_list      | 被忽略IP列表, 可使用CHNRoute格式的文件或者`/dev/null`
  wan_bp_ips       | 额外被忽略的WAN IP, 设置多个时使用 `add_list` 选项
  wan_fw_ips       | 强制走代理的WAN IP, 设置多个时使用 `add_list` 选项
- lan_ifaces       | 内网访问控制接口名称, 多个值使用空格隔开
- lan_default_target| 内网访问控制默认行为, [SS_SPEC_WAN_AC.常规 RETURN.绕过 SS_SPEC_WAN_FW.全局]
+ lan_ifaces       | 内网接口名称, 多个值使用空格隔开
+ lan_target       | 内网默认代理类型, [SS_SPEC_WAN_AC.正常代理 RETURN.直接连接 SS_SPEC_WAN_FW.全局代理]
  ipt_ext          | iptables 的附加参数, 请小心设置
 
-####lan_hosts_action 内网主机行为 ([参考链接][4])
+####lan_hosts 内网主机 ([参考链接][4])
 
  Option           | Description
  -----------------|-----------------------------------
  enable           | 是否启用此条规则 `[0.关闭 1.开启]`
  host             | 主机 IP
- action           | 主机行为, `[b.绕过 g.全局 n.常规]`
+ type             | 主机行为, `[b.直接连接 g.全局代理 n.正常代理]`
 
   [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
   [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/2c8d01a
